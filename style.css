@@ -1,0 +1,278 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Gilroy', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+.main {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+/* Navigation */
+.nav {
+  height: 90px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  position: relative;
+}
+
+.logo {
+  font-size: 2vw;
+  font-weight: 700;
+}
+
+.nav2 {
+  display: flex;
+  gap: 3vw;
+  align-items: center;
+}
+
+.nav2 h4 {
+  font-size: 1.5vw;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nav2 h4:hover {
+  color: rgb(21, 147, 224);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  position: relative;
+}
+
+.username {
+  font-size: 1.5vw;
+  padding: 1vw 2vw;
+  background-color: rgb(197, 227, 246);
+  color: rgb(21, 147, 244);
+  border-radius: 15px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 25px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 100;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 3px;
+  background-color: #333;
+  transition: all 0.3s ease;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  width: 70%;
+  height: calc(100vh - 70px);
+  background-color: black;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5vh;
+  z-index: 99;
+  transition: 0.3s ease-in-out;
+}
+
+.mobile-menu a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.mobile-menu a:hover {
+  color: rgb(21, 147, 224);
+}
+
+/* SHOW menu on focus of hamburger */
+.hamburger:focus + .mobile-menu {
+  display: flex;
+}
+
+/* Content Section */
+.content {
+  height: calc(100% - 90px);
+  width: 100%;
+  background-color: rgb(246, 246, 246);
+  display: flex;
+  padding: 0 5vw;
+}
+
+.left {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 4vw;
+}
+
+.left h1 {
+  font-size: 4.2vw;
+  line-height: 1.2;
+  margin-bottom: 2vw;
+}
+
+#blue {
+  color: rgb(21, 147, 224);
+}
+
+.left p {
+  font-size: 1.2vw;
+  color: #666;
+  margin-bottom: 3vw;
+  line-height: 1.6;
+}
+
+.cta-button {
+  font-size: 1.5vw;
+  padding: 3vw 4vw;
+  background-color: rgb(21, 147, 224);
+  color: white;
+  border-radius: 20px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+transition: transform 0.6s ease, background-color 0.3s ease;
+}
+
+.cta-button:hover {
+transform: scale(1.2) rotate(-8deg);
+    background-color: rgb(16, 120, 190);
+}
+
+.right {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right img {
+  max-width: 80%;
+  height: auto;
+}
+
+/* Tablet Styles */
+@media (max-width: 800px) {
+  .nav {
+    height: 80px;
+  }
+
+  .logo {
+    font-size: 4vw;
+  }
+
+  .username {
+    font-size: 2.5vw;
+    padding: 1.5vw 2.5vw;
+  }
+
+  .left {
+    width: 100%;
+    padding-right: 0;
+  }
+
+  .right {
+    display: none;
+  }
+
+  .left h1 {
+    font-size: 6vw;
+  }
+
+  .left p {
+    font-size: 2.5vw;
+  }
+
+  .cta-button {
+    font-size: 2.5vw;
+    padding: 2vw 4vw;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 600px) {
+  .nav {
+    height: 70px;
+    padding: 0 5vw;
+  }
+
+  .nav2 {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .logo {
+    font-size: 6vw;
+  }
+
+  .username {
+    font-size: 3.5vw;
+    padding: 2vw 3vw;
+  }
+
+  .content {
+    flex-direction: column;
+    padding: 5vw;
+  }
+
+  .left h1 {
+    font-size: 8vw;
+  }
+
+  .left p {
+    font-size: 4vw;
+  }
+
+  .cta-button {
+    font-size: 4vw;
+    padding: 3vw 6vw;
+  }
+
+  /* Hamburger animation (optional) */
+  .hamburger:focus span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger:focus span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger:focus span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+}
